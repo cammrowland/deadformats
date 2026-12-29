@@ -51,6 +51,7 @@ body.tlx .recw,body.tlx .recw img{transition-duration:.45s}
 .nav:active,.nav.press{transform:translateY(3px);border-bottom-width:2px;opacity:1;transition:none}
 #prev{left:16px}#next{right:16px}
 .stage .art{cursor:grab;touch-action:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+.stage .art img,#zv img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 #zv{position:fixed;inset:0;z-index:30;display:none;overflow:hidden;touch-action:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
 #zv.on{display:block}
 #zbg{position:absolute;inset:0;background:var(--c)}
@@ -247,7 +248,7 @@ const show=(i,d)=>{
   const old=$("art");let el;
   if(a.rec){el=document.createElement("button");el.className="art recw";el.setAttribute("aria-label","Pull the record out of the "+a.t+" sleeve");el.setAttribute("aria-pressed","false");el.innerHTML='<img class="v" alt=""><img class="s" alt="">';el.querySelector(".v").src=a.f+"_v.webp";const sl=el.querySelector(".s");sl.src=a.f+"_s.webp";sl.alt=a.t+" record sleeve";}
   else{el=document.createElement("img");el.className="art";el.src=a.f+".webp";el.alt=a.t+" poster";}
-  el.id="art";el.dataset.f=a.f;el.style.setProperty("--dx",(d<0?-70:70)+"px");old.replaceWith(el);
+  el.querySelectorAll("img").forEach(i=>i.draggable=false);if(el.tagName==="IMG")el.draggable=false;el.id="art";el.dataset.f=a.f;el.style.setProperty("--dx",(d<0?-70:70)+"px");old.replaceWith(el);
   open=false;if(a.rec){el.classList.add("init");fit();el.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("init")))}
   {const n=$("np"),q=document.createElement("span");q.className="num";q.textContent=a.code;n.replaceChildren(q,document.createTextNode(a.t))}$("nps").textContent=a.s;
   $("ct").textContent=(i+1)+" / "+all.length;$("pg").style.width=((i+1)/all.length*100)+"%";
@@ -312,14 +313,14 @@ function tPull(e){const H=Z.h,dx=e.clientX-hold.x,dy=e.clientY-hold.y,{gx,gy}=ho
   to[0]=soft(dx*.3,H*.06);to[1]=soft(dy*.3,H*.06);to[2]=soft(-dy/H*80-gy*9,26);to[3]=soft(dx/H*80+gx*9,26);to[4]=soft((gx*dy-gy*dx)/H*75,18);tGo()}
 /* press on a piece: a mouse lifts once it moves; a finger lifts after a short hold (a quick swipe still changes piece) */
 document.addEventListener("pointerdown",e=>{if(e.button||lifted)return;const el=e.target.closest(".stage .art");if(!el)return;
-  press={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.pointerType};liftedClick=false;clearTimeout(holdT);
+  if(e.pointerType==="mouse")e.preventDefault();press={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.pointerType};liftedClick=false;clearTimeout(holdT);
   if(e.pointerType!=="mouse")holdT=setTimeout(()=>{if(press&&!lifted){lift({clientX:press.x,clientY:press.y});sx=null}},220)});
 addEventListener("pointermove",e=>{if(!press||e.pointerId!==press.id)return;
   if(lifted){if(hold)tPull(e);return}
   const d=Math.hypot(e.clientX-press.x,e.clientY-press.y);
   if(press.t==="mouse"){if(d>5)lift(e)}else if(d>10){clearTimeout(holdT);press=null}});
 const release=e=>{if(!press||e.pointerId!==press.id)return;clearTimeout(holdT);press=null;if(lifted)closeZ()};
-document.addEventListener("dragstart",e=>{if(e.target.closest(".stage .art"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest(".stage,#zv"))e.preventDefault()});
 addEventListener("pointerup",release);addEventListener("pointercancel",release);
 addEventListener("blur",()=>{if(lifted){press=null;closeZ()}});
 addEventListener("keydown",e=>{if(zv.classList.contains("on")){if(e.key==="Escape")closeZ();return}if(ab.classList.contains("on")&&e.key!=="Escape")return;{const k={ArrowLeft:"prev",ArrowRight:"next"}[e.key];if(k&&!idx.classList.contains("on")){const b=$(k);b.classList.add("press");setTimeout(()=>b.classList.remove("press"),140)}}if(e.key==="ArrowRight")show(cur+1,1);if(e.key==="ArrowLeft")show(cur-1,-1);if(e.key==="Escape"){setIdx(false);setAb(false)}});
