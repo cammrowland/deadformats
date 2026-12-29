@@ -254,7 +254,7 @@ const fit=()=>{const el=$("art");if(!el?.classList.contains("recw"))return;const
   const S=el.querySelector(".s"),V=el.querySelector(".v");
   S.style.width=px(Math.floor(sw*k));S.style.height=px(Math.floor(sh*k));
   V.style.left=px(dl*k);V.style.top=px(dt*k);V.style.width=V.style.height=px(ds*k);
-  const VG=el.querySelector(".vg");if(VG){Object.assign(VG.style,{left:px(dl*k),top:px(dt*k),width:px(ds*k),height:px(ds*k)});const[L,G]=vz(el.dataset.f);Object.assign(VG.style,vMask(L));if(!VG.firstChild){VG.replaceChildren(grooveTex(ds*k,G))}grooveDraw(VG,0,0,0,0)}
+  const VG=el.querySelector(".vg");if(VG){Object.assign(VG.style,{left:px(dl*k),top:px(dt*k),width:px(ds*k),height:px(ds*k)});const[L,G]=vz(el.dataset.f);Object.assign(VG.style,vMask(el.dataset.f));if(!VG.firstChild){VG.replaceChildren(grooveTex(ds*k,G))}grooveDraw(VG,0,0,0,0)}
   const VS=el.querySelector(".vs");if(VS){Object.assign(VS.style,{left:px(dl*k),top:px(dt*k),width:px(ds*k),height:px(ds*k),background:sleeveShade((sw-dl)*k,sh*k)})}
   const d=sl;el.style.setProperty("--tx",px(-d*k));el.style.setProperty("--rot",(-d/R*180/Math.PI).toFixed(1)+"deg")};
 addEventListener("resize",fit);
@@ -305,7 +305,7 @@ const build=()=>{const a=all[cur],r=src.getBoundingClientRect(),pad=innerWidth<8
   if(a.rec){const[sw,sh,ds,dl,dt]=LAY[a.f],q=Z.h/sh,S=new Image(),V=new Image();zc.className="rec";zcast.className="rec";paper=null;{const sl=document.createElement("i");Object.assign(sl.style,{left:"6px",top:"6px",width:sw*q-12+"px",height:Z.h-12+"px"});zcast.replaceChildren(sl);if(open){const dc=document.createElement("i");Object.assign(dc.style,{left:dl*q+6+"px",top:dt*q+6+"px",width:ds*q-12+"px",height:ds*q-12+"px",borderRadius:"50%"});zcast.prepend(dc)}}
     S.className="zs";S.src=src.querySelector(".s").src;S.alt="";S.style.width=sw*q+"px";S.style.height=Z.h+"px";
     zsh.style.width=sw*q+"px";zsh.style.right="auto";
-    if(open){V.src=src.querySelector(".v").src;V.alt="";Object.assign(V.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});zgv=document.createElement("div");zgv.id="zgroove";zgv.append(grooveTex(ds*q,vz(a.f)[1]));Object.assign(zgv.style,vMask(vz(a.f)[0]));Object.assign(zgv.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});const VS=document.createElement("i");VS.className="zvs";Object.assign(VS.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px",background:sleeveShade((sw-dl)*q,Z.h)});zc.append(V,zgv,VS)}
+    if(open){V.src=src.querySelector(".v").src;V.alt="";Object.assign(V.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});zgv=document.createElement("div");zgv.id="zgroove";zgv.append(grooveTex(ds*q,vz(a.f)[1]));Object.assign(zgv.style,vMask(a.f));Object.assign(zgv.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});const VS=document.createElement("i");VS.className="zvs";Object.assign(VS.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px",background:sleeveShade((sw-dl)*q,Z.h)});zc.append(V,zgv,VS)}
     zc.append(S,zsh);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a)S.src=H.src};H.src=a.f+"_z.webp"}
   else{const I=new Image();zc.className="";zcast.className="";zcast.replaceChildren();I.src=src.src;I.alt="";I.id="zimg";zc.append(I,zsh);limp(src);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a){I.src=H.src;try{if(paper)paper.picture(H)}catch{}}};H.src=a.f+"_z.webp"}};
 const lift=e=>{if(lifted||zBusy)return;src=$("art");if(!src)return;lifted=true;zBusy=true;liftedClick=true;build();
@@ -400,14 +400,18 @@ function grooveDraw(el,tip,turn,spin,far){if(!el)return;const r=Math.PI/180;let[
    spacing, so no moire against the screen's pixels), softened a little, with the quiet gaps between tracks. */
 /* where the bare vinyl starts (label edge) and where the grooves start, as a fraction of the disc radius, measured from the
    record images: 12" records by default, the 7" singles have a much bigger label and a smaller grooved band */
-const VZ={"gallery27_26a42015":[.555,.712],"gallery37_c6a39df3":[.555,.712]},vz=f=>VZ[f]||[.344,.445];
-const vMask=L=>{const m=`radial-gradient(circle closest-side,transparent ${(L*100-.5).toFixed(1)}%,#000 ${(L*100+.1).toFixed(1)}%,#000 97.5%,transparent 99.5%)`;return{webkitMask:m,mask:m}};
+const VZ={"gallery27_26a42015":[.555,.712],"gallery37_c6a39df3":[.555,.712]},vz=f=>VZ[f]||[.338,.448];
+/* where the sheen may sit: all bare vinyl, from the label's real edge (measured every 5 degrees; the mockup label is not quite round) to the rim */
+const LABS={A:[340, 340, 338, 336, 336, 336, 334, 334, 334, 332, 332, 332, 332, 330, 330, 330, 330, 330, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 344, 346, 346, 346, 350, 350, 350, 350, 350, 350, 348, 348, 348, 346, 346, 344, 344, 344, 344, 342, 342],S:[554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 552, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 552, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 554, 558, 558, 558, 558, 558, 556, 556, 554, 552, 552, 550, 548, 546, 544, 540, 540, 540]},vMaskC={};
+const vMask=f=>{const k=VZ[f]?"S":"A";if(!vMaskC[k]){const n=600,c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),R=n/2,g=x.createRadialGradient(R,R,0,R,R,R);g.addColorStop(0,"#000");g.addColorStop(.975,"#000");g.addColorStop(.995,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,n,n);
+  x.globalCompositeOperation="destination-out";x.filter="blur(.6px)";x.beginPath();LABS[k].forEach((v,i)=>{const a=i*5*Math.PI/180,r=(v/1000-.001)*R;i?x.lineTo(R+Math.cos(a)*r,R+Math.sin(a)*r):x.moveTo(R+Math.cos(a)*r,R+Math.sin(a)*r)});x.closePath();x.fill();
+  const m=`url(${c.toDataURL()})`;vMaskC[k]={webkitMaskImage:m,maskImage:m,webkitMaskSize:"100% 100%",maskSize:"100% 100%"}}return vMaskC[k]};
 const grooveTex=(()=>{const memo={},copy=m=>{const c=document.createElement("canvas");c.width=c.height=m.width;c.getContext("2d").drawImage(m,0,0);return c};return (d,G=.445)=>{d=1000;/* one texture for every size, so the resting and lifted record show exactly the same streaks */const key=G;if(memo[key])return copy(memo[key]);
   const c=document.createElement("canvas");c.width=c.height=d;const x=c.getContext("2d"),im=x.createImageData(d,d),R=d/2,N=Math.ceil(R)+2,f=new Float32Array(N);
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const ph=[0,1,2,3].map(()=>rnd()*6.28),pr=[3.1,4.7,7.3,11.9].map(p=>p*d/900+1.6);
   for(let i=0;i<N;i++){let v=0;for(let k=0;k<4;k++)v+=Math.sin(i/pr[k]*6.28+ph[k])*(k?.5:.8);f[i]=Math.max(0,v*.45+(rnd()-.5)*.9)}
   for(let i=1;i<N-1;i++)f[i]=(f[i-1]+2*f[i]+f[i+1])/4;
-  const gaps=[.05,.21,.39,.57,.74].map(g=>(G+(1-G)*g+.02)*R);let avg=0;{let n=0;for(let i=Math.floor(R*(G+.015));i<R*.95;i++){avg+=f[i];n++}avg=avg/n*2.2}
+  const gaps=[.05,.21,.39,.57,.74].map(g=>(G+(1-G)*g+.02)*R);let avg=0;{let n=0;for(let i=Math.floor(R*(G+.015));i<R*.95;i++){avg+=f[i];n++}avg=avg/n*1.0}
   for(let y=0;y<d;y++)for(let xx=0;xx<d;xx++){const r=Math.hypot(xx-R+.5,y-R+.5);if(r>R)continue;const i0=Math.floor(r),t=r-i0;let v=f[i0]*(1-t)+f[i0+1]*t;
     for(const g of gaps){const dd=Math.abs(r-g);if(dd<d*.004)v*=dd/(d*.004)}{const t=Math.max(0,Math.min(1,(r/R-G)/.015));v=v*t+avg*(1-t)}/* the smooth run-out ring round the label has no grooves: an even sheen of the same strength */const o=(y*d+xx)*4;im.data[o]=225;im.data[o+1]=232;im.data[o+2]=240;im.data[o+3]=Math.min(255,v*150)}
   x.putImageData(im,0,0);memo[key]=c;return copy(c)}})();
