@@ -27,8 +27,8 @@ aside::-webkit-scrollbar-thumb,#idx::-webkit-scrollbar-thumb{background:color-mi
 aside::-webkit-scrollbar-thumb:hover,#idx::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--ink) 60%,transparent)}
 #tlBtn[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 22px}
-#home{margin-right:auto;display:flex}
-header img{height:44px;width:auto;transition:filter .7s}
+#home{margin-right:auto;display:flex;align-self:flex-start;margin-top:16px;position:relative;z-index:3}
+header img{height:66px;width:auto;transition:filter .7s}
 body.dk header img,body.ix header img{filter:brightness(0)}
 body.ix{--c:#e8e5df;--ink:#161616}
 .pill{min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:999px;font-weight:700}
@@ -37,7 +37,7 @@ body.ix{--c:#e8e5df;--ink:#161616}
 /* stage */
 .stage{position:relative;display:grid;place-items:center;overflow:hidden;padding:10px 30px}
 .art{--dx:70px;position:relative;max-width:min(86%,1100px);max-height:calc(100dvh - 128px - 56px);width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgb(0 0 0/.35));animation:in .7s cubic-bezier(.2,.8,.2,1)}
-.recw{max-width:none!important;max-height:none!important;padding:0;cursor:pointer;display:block}
+.recw{max-width:none!important;max-height:none!important;padding:0;display:block}
 .recw{position:relative;transition:width .8s cubic-bezier(.3,.7,.2,1),height .8s cubic-bezier(.3,.7,.2,1)}
 .recw img{position:absolute;max-width:none;display:block;transition:width .8s cubic-bezier(.3,.7,.2,1),height .8s cubic-bezier(.3,.7,.2,1),left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1),transform .8s cubic-bezier(.3,.7,.2,1)}
 .recw .s{left:0;top:0;z-index:1;border-radius:4px}
@@ -50,15 +50,21 @@ body.tlx .recw,body.tlx .recw img{transition-duration:.45s}
 .nav:hover{opacity:.75}
 .nav:active,.nav.press{transform:translateY(3px);border-bottom-width:2px;opacity:1;transition:none}
 #prev{left:16px}#next{right:16px}
-.stage img.art{cursor:zoom-in}
-#zoomBtn{top:auto;bottom:16px;right:16px;translate:none;display:grid;place-items:center}
-#zv{position:fixed;inset:0;z-index:30;background:var(--c);display:none;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#zv.on{display:block;animation:zin .25s ease}
-#zv.drag{cursor:grabbing}
+.stage .art{cursor:grab;touch-action:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+#zv{position:fixed;inset:0;z-index:30;display:none;overflow:hidden;touch-action:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+#zv.on{display:block}
+#zbg{position:absolute;inset:0;background:var(--c)}
+#zw{position:absolute;left:0;top:0;transform-origin:0 0}
+#zcast{position:absolute;inset:6px;background:rgb(0 0 0/.45);filter:blur(24px);transform:translate(10px,24px);pointer-events:none}
+#zcard{position:absolute;inset:0;box-shadow:3px 6px 14px rgb(0 0 0/.3);overflow:hidden}
+#zcard.rec{overflow:visible;box-shadow:none;filter:drop-shadow(3px 6px 10px rgb(0 0 0/.3))}
+#zcard.rec img{position:absolute;max-width:none;display:block}
+#zcard.rec .zs{left:0;top:0;z-index:1;border-radius:4px}
+#zcard.rec #zshine{z-index:2;border-radius:4px}
+#zcast.rec{display:none}
+#zshine{position:absolute;inset:0;pointer-events:none}
 @keyframes zin{from{opacity:0}}
-#zimg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;max-height:none;-webkit-user-drag:none;pointer-events:none;filter:drop-shadow(0 20px 30px rgb(0 0 0/.35))}
-#zimg.rec{border-radius:4px}
-#zvX{position:fixed;top:10px;right:22px;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;font-size:20px;z-index:31;background:color-mix(in srgb,var(--c) 70%,transparent)}
+#zimg{display:block;width:100%;height:100%;max-width:none;max-height:none;-webkit-user-drag:none;pointer-events:none;user-select:none}
 
 
 /* tracklist */
@@ -114,13 +120,12 @@ body.dk #about img{filter:brightness(0)}
  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:56px calc(100dvh - 56px - 104px) auto;height:auto}
  header{padding:0 14px}
  #aboutX{top:6px;right:14px}
- header img{height:34px}
+ header img{height:50px}
+ #home{margin-top:12px}
  .stage{padding:8px 14px 62px}
  .art{max-width:100%;max-height:calc(100dvh - 56px - 104px - 74px)}
  .nav{width:44px;height:44px;font-size:18px;top:auto;bottom:10px;translate:none}
  #prev{left:auto;right:66px}#next{right:14px}
- #zoomBtn{right:auto;left:14px;bottom:10px}
- #zvX{top:6px;right:14px}
   .bar{display:none!important}
  .bar{padding:0 14px;font-size:15px;gap:10px;white-space:nowrap;overflow:hidden}
  .bar>span:first-child,.prog,#nps{display:none}
@@ -152,14 +157,13 @@ body.dk #about img{filter:brightness(0)}
     <img class="art" id="art" alt="">
     <button class="nav" id="prev" aria-label="Previous piece">←</button>
     <button class="nav" id="next" aria-label="Next piece">→</button>
-    <button class="nav" id="zoomBtn" aria-label="View full screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
   </main>
   <aside id="tracklist">
     <h3>Tracklist</h3><ol id="list"></ol>
   </aside>
   <div class="bar"><span>Now playing</span><b id="np"></b><span id="nps"></span><div class="prog"><i id="pg"></i></div><span class="count" id="ct"></span></div>
 </div>
-<div id="zv" role="dialog" aria-modal="true" aria-label="Full screen view" aria-hidden="true"><img id="zimg" alt=""><button id="zvX" aria-label="Close full screen">✕</button></div>
+<div id="zv" aria-hidden="true"><div id="zbg"></div><div id="zw"><div id="zcast"></div><div id="zcard"></div></div></div>
 <div id="about" role="dialog" aria-modal="true" aria-label="About Dead Formats" aria-hidden="true">
   <button id="aboutX" aria-label="Close">✕</button>
   <div class="card">
@@ -173,7 +177,7 @@ body.dk #about img{filter:brightness(0)}
 
 <script>
 {
-const C={"gallery01_2cd612af":"#b6967f","gallery02_7815ec21":"#a5a49d","gallery03_417593e5":"#c49ca9","gallery04_72aae22e":"#d9d4c8","gallery05_a8ca39bf":"#3a352d","gallery06_489f70af":"#5d5445","gallery08_ddc5a4b9":"#b7deeb","gallery09_556f88a4":"#aa7b93","gallery10_7622e6c3":"#cfcac0","gallery11_80b2183c":"#7c3838","gallery12_090397f8":"#9b7b68","gallery13_e37585f3":"#a51009","gallery14_72a01eef":"#bb783d","gallery15_f06c3d8b":"#70645e","gallery16_cd6ceaf6":"#415459","gallery17_fdf69eea":"#40122a","gallery18_a1acfe97":"#c8a8b8","gallery19_739cc6de":"#83715d","gallery20_bf8d183d":"#a61d1f","gallery21_ca359a00":"#c45948","gallery22_19850470":"#8e6850","gallery23_9a0d5e52":"#816641","gallery24_6ba4e28b":"#db813f","gallery25_ec7a805c":"#ec936b","gallery26_d524f654":"#0c7776","gallery27_26a42015":"#9e404c","gallery28_7901da52":"#88c2d8","gallery29_ea06012d":"#b40021","gallery30_2a0adb6b":"#d292a7","gallery31_25ebf4d4":"#dbd163","gallery33_863a5226":"#9b977f","gallery34_e0651f3d":"#6e5f4f","gallery35_63d2f122":"#9b846e","gallery36_03382f38":"#641917","gallery37_c6a39df3":"#9b9887","gallery38_762fd26d":"#fe445a"};
+const C={"gallery01_2cd612af":"#b6967f","gallery02_7815ec21":"#a5a49d","gallery03_417593e5":"#c49ca9","gallery04_72aae22e":"#d9d4c8","gallery05_a8ca39bf":"#3a352d","gallery06_489f70af":"#5d5445","gallery08_ddc5a4b9":"#b7deeb","gallery09_556f88a4":"#aa7b93","gallery10_7622e6c3":"#cfcac0","gallery11_80b2183c":"#7c3838","gallery12_090397f8":"#9b7b68","gallery13_e37585f3":"#a51009","gallery14_72a01eef":"#bb783d","gallery15_f06c3d8b":"#70645e","gallery16_cd6ceaf6":"#415459","gallery17_fdf69eea":"#40122a","gallery18_a1acfe97":"#c8a8b8","gallery19_739cc6de":"#83715d","gallery20_bf8d183d":"#a61d1f","gallery21_ca359a00":"#c45948","gallery22_19850470":"#8e6850","gallery23_9a0d5e52":"#816641","gallery24_6ba4e28b":"#db813f","gallery25_ec7a805c":"#ec936b","gallery26_d524f654":"#0c7776","gallery27_26a42015":"#9e404c","gallery28_7901da52":"#88c2d8","gallery29_ea06012d":"#b40021","gallery30_2a0adb6b":"#d292a7","gallery31_25ebf4d4":"#56707c","gallery33_863a5226":"#9b977f","gallery34_e0651f3d":"#6e5f4f","gallery35_63d2f122":"#9b846e","gallery36_03382f38":"#641917","gallery37_c6a39df3":"#9b9887","gallery38_762fd26d":"#fe445a"};
 const R=[
  ["gallery01_2cd612af","Miles Kurosky","The Desert of Shallow Effects"],
  ["gallery02_7815ec21","Cursive","Bad Sects"],
@@ -261,45 +265,67 @@ $("aboutBtn").addEventListener("click",()=>setAb(true));$("aboutX").addEventList
 ab.addEventListener("click",e=>{if(e.target===ab)setAb(false)});
 const idx=$("idx"),ib=$("idxBtn");
 const setIdx=on=>{idx.classList.toggle("on",on);document.body.classList.toggle("ix",on);ib.setAttribute("aria-pressed",on);ib.textContent=on?"Close index":"Index"};
-document.addEventListener("click",e=>{if(e.target.matches("img.art")){openZ();return}const rw=e.target.closest(".recw");if(rw){open=!open;rw.setAttribute("aria-pressed",open);fit();return}const b=e.target.closest("[data-i]");if(b){show(+b.dataset.i);setIdx(false)}});
+document.addEventListener("click",e=>{if(liftedClick){liftedClick=false;if(e.target.closest(".art")){e.preventDefault();return}}const rw=e.target.closest(".recw");if(rw){open=!open;rw.setAttribute("aria-pressed",open);fit();return}const b=e.target.closest("[data-i]");if(b){show(+b.dataset.i);setIdx(false)}});
 ib.addEventListener("click",()=>setIdx(!idx.classList.contains("on")));
 $("prev").addEventListener("click",()=>show(cur-1,-1));
 $("next").addEventListener("click",()=>show(cur+1,1));
-/* full-screen viewer with pinch / wheel / double-tap zoom */
-const zv=$("zv"),zi=$("zimg");let Z={s:1,x:0,y:0,w:0,h:0,max:4};const ZP=new Map();let pin=null,moved=false,lastTap=0,lastPt=null,down=null;
-const zApply=()=>{const W=innerWidth,H=innerHeight,sw=Z.w*Z.s,sh=Z.h*Z.s;
-  Z.x=sw<=W?(W-sw)/2:Math.min(0,Math.max(W-sw,Z.x));Z.y=sh<=H?(H-sh)/2:Math.min(0,Math.max(H-sh,Z.y));
-  zi.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
-const zFit=()=>{const pad=innerWidth<861?16:56,a=zi.dataset.ar*1;let w=innerWidth-pad*2,h=w/a;if(h>innerHeight-pad*2){h=innerHeight-pad*2;w=h*a}
-  Z.w=w;Z.h=h;zi.style.width=w+"px";zi.style.height=h+"px";Z.s=1;Z.max=Math.max(4,(zi.dataset.zw*1||w*2)/w*2);zApply()};
-const zAt=(ns,cx,cy)=>{ns=Math.min(Z.max,Math.max(1,ns));Z.x=cx-(cx-Z.x)*ns/Z.s;Z.y=cy-(cy-Z.y)*ns/Z.s;Z.s=ns;zApply()};
-const openZ=()=>{const a=all[cur];if(!a)return;const low=a.rec?a.f+"_s.webp":a.f+".webp";const L=new Image();L.src=low;
-  const go=()=>{zi.src=low;zi.className=a.rec?"rec":"";zi.alt=a.t+(a.rec?" record sleeve":" poster");zi.dataset.ar=L.naturalWidth/L.naturalHeight;zi.dataset.zw="";
-    zv.classList.add("on");zv.setAttribute("aria-hidden","false");zFit();$("zvX").focus({preventScroll:true});
-    const H=new Image();H.onload=()=>{if(zv.classList.contains("on")&&all[cur]===a){zi.src=H.src;zi.dataset.zw=H.naturalWidth;Z.max=Math.max(4,H.naturalWidth/Z.w*2)}};H.src=a.f+"_z.webp"};
-  L.complete?go():(L.onload=go)};
-const closeZ=()=>{zv.classList.remove("on");zv.setAttribute("aria-hidden","true");ZP.clear();pin=null};
-$("zoomBtn").addEventListener("click",openZ);$("zvX").addEventListener("click",closeZ);
-addEventListener("resize",()=>{if(zv.classList.contains("on"))zFit()});
-zv.addEventListener("gesturestart",e=>e.preventDefault());
-zv.addEventListener("pointerdown",e=>{if(e.target.closest("#zvX"))return;zv.setPointerCapture(e.pointerId);ZP.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;down={x:e.clientX,y:e.clientY};
-  if(ZP.size===2){const[a,b]=[...ZP.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y),s:Z.s}}zv.classList.add("drag")});
-zv.addEventListener("pointermove",e=>{const o=ZP.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};ZP.set(e.pointerId,n);
-  if(Math.hypot(n.x-down.x,n.y-down.y)>6)moved=true;
-  if(ZP.size===2&&pin){const[a,b]=[...ZP.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    const pm=lastPt||{x:mx,y:my};Z.x+=mx-pm.x;Z.y+=my-pm.y;lastPt={x:mx,y:my};zAt(pin.s*d/pin.d,mx,my)}
-  else if(ZP.size===1){Z.x+=n.x-o.x;Z.y+=n.y-o.y;zApply()}});
-const zUp=e=>{if(!ZP.has(e.pointerId))return;ZP.delete(e.pointerId);if(ZP.size<2){pin=null;lastPt=null}if(ZP.size)return;zv.classList.remove("drag");
-  if(moved)return;const t=Date.now();
-  if(t-lastTap<300){lastTap=0;Z.s>1.05?(Z.s=1,zApply()):zAt(2.5,e.clientX,e.clientY);return}
-  lastTap=t;const r=zi.getBoundingClientRect();const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
-  if(!inside&&Z.s<=1.05)setTimeout(()=>{if(lastTap===t)closeZ()},300)};
-zv.addEventListener("pointerup",zUp);zv.addEventListener("pointercancel",zUp);
-zv.addEventListener("wheel",e=>{e.preventDefault();zAt(Z.s*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0025)),e.clientX,e.clientY)},{passive:false});
+/* lift: grab a piece and it rises into a clean, enlarged view, tilting like a stiff print in the hand; let go and it settles back */
+const zv=$("zv"),zw=$("zw"),zc=$("zcard"),zcast=$("zcast"),zbg=$("zbg");let zsh=null;
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+let Z={w:0,h:0,x:0,y:0},lifted=false,zBusy=false,src=null,press=null,liftedClick=false,holdT=0;
+const zT=()=>`translate(${Z.x}px,${Z.y}px)`;
+const zRun=up=>{const ms=calm.matches?160:up?480:420,r=src.getBoundingClientRect(),ft=`translate(${r.left}px,${r.top}px) scale(${r.width/Z.w})`,
+  opt={duration:ms,easing:up?"cubic-bezier(.32,0,.12,1)":"cubic-bezier(.4,0,.2,1)",fill:"both"},pair=(a,b)=>up?[a,b]:[b,a];
+  zbg.animate(pair({opacity:0},{opacity:1}),{...opt,duration:ms*.8,delay:up?0:ms*.2});
+  return zw.animate(calm.matches?pair({opacity:0},{opacity:1}):pair({transform:ft},{transform:zT()}),opt).finished};
+const zClear=()=>[zbg,zw].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+const build=()=>{const a=all[cur],r=src.getBoundingClientRect(),pad=innerWidth<861?16:56,k=Math.min((innerWidth-pad*2)/r.width,(innerHeight-pad*2)/r.height);
+  Z.w=r.width*k;Z.h=r.height*k;Z.x=(innerWidth-Z.w)/2;Z.y=(innerHeight-Z.h)/2;zw.style.width=Z.w+"px";zw.style.height=Z.h+"px";zw.style.transform=zT();
+  zc.replaceChildren();zsh=document.createElement("div");zsh.id="zshine";
+  if(a.rec){const[sw,sh,ds,dl,dt]=LAY[a.f],q=Z.h/sh,S=new Image(),V=new Image();zc.className="rec";zcast.className="rec";
+    S.className="zs";S.src=src.querySelector(".s").src;S.alt="";S.style.width=sw*q+"px";S.style.height=Z.h+"px";
+    zsh.style.width=sw*q+"px";zsh.style.right="auto";
+    if(open){V.src=src.querySelector(".v").src;V.alt="";Object.assign(V.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});zc.append(V)}
+    zc.append(S,zsh);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a)S.src=H.src};H.src=a.f+"_z.webp"}
+  else{const I=new Image();zc.className="";zcast.className="";I.src=src.src;I.alt="";I.id="zimg";zc.append(I,zsh);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a)I.src=H.src};H.src=a.f+"_z.webp"}};
+const lift=e=>{if(lifted||zBusy)return;src=$("art");if(!src)return;lifted=true;zBusy=true;liftedClick=true;build();
+  zv.classList.add("on");zv.setAttribute("aria-hidden","false");src.style.visibility="hidden";
+  const r=zw.getBoundingClientRect(),H=Z.h;hold={x:e.clientX,y:e.clientY,gx:(press.x-(src.getBoundingClientRect().left+src.getBoundingClientRect().width/2))/src.getBoundingClientRect().height,gy:(press.y-(src.getBoundingClientRect().top+src.getBoundingClientRect().height/2))/src.getBoundingClientRect().height};
+  hold.x=press.x;hold.y=press.y;spring=[300,30];tPull(e);
+  zRun(true).catch(()=>{}).then(()=>{zClear();zBusy=false})};
+const closeZ=async()=>{if(!lifted)return;hold=null;to.fill(0);spring=[420,41];tGo();zClear();zBusy=true;
+  await zRun(false).catch(()=>{});tRest();if(src)src.style.visibility="";zv.classList.remove("on");zv.setAttribute("aria-hidden","true");zClear();lifted=false;zBusy=false};
+/* tilt spring: a pull tips it, a pull near an edge turns it, letting go brings it back. Light from the top left. */
+const at=[0,0,0,0,0],sp=[0,0,0,0,0],to=[0,0,0,0,0];let hold=null,spring=[140,16],tf=0,tl=0;
+const soft=(v,m)=>m*Math.tanh(v/m);
+function tRest(){cancelAnimationFrame(tf);tf=0;hold=null;[at,sp,to].forEach(a=>a.fill(0));for(const e of [zc,zcast,zsh])if(e){e.style.transform="";if(e===zsh)e.style.background=""}}
+function tDraw(){const[x,y,tip,turn,spin]=at,H=Z.h,far=Math.min(1,Math.hypot(tip,turn)/30),r=Math.PI/180;
+  zc.style.transform=`perspective(${H*2.1}px) translate(${x}px,${y}px) rotateX(${tip}deg) rotateY(${turn}deg) rotateZ(${spin}deg) scale(${1-.06*far})`;
+  zcast.style.transform=`translate(${10+x-turn*H*.0012}px,${24+y+tip*H*.0012+far*H*.02}px) rotate(${spin}deg) scale(${Math.cos(turn*r)},${Math.cos(tip*r)})`;
+  const dim=Math.max(0,Math.min(.3,(turn-tip)*.0062)),lit=Math.max(0,Math.min(.22,(tip-turn)*.0055));
+  if(zsh)zsh.style.background=`linear-gradient(${Math.atan2(turn,tip)||0}rad,rgba(16,20,19,${.12*far+dim}),rgba(16,20,19,${dim*.35}) 62%),linear-gradient(118deg,rgba(255,255,255,${lit}),rgba(255,255,255,${lit*.25}) 70%)`}
+function tStep(t){let left=Math.min(.05,(t-tl)/1000||.016);tl=t;const[k,c]=spring;
+  for(;left>0;left-=.004){const dt=Math.min(.004,left);for(let i=0;i<5;i++){sp[i]+=((to[i]-at[i])*k-sp[i]*c)*dt;at[i]+=sp[i]*dt}}
+  if(!hold&&!lifted&&at.every((v,i)=>Math.abs(v)<.03&&Math.abs(sp[i])<.3))return tRest();tDraw();tf=requestAnimationFrame(tStep)}
+const tGo=()=>{if(!tf){tl=performance.now();tf=requestAnimationFrame(tStep)}};
+function tPull(e){const H=Z.h,dx=e.clientX-hold.x,dy=e.clientY-hold.y,{gx,gy}=hold;
+  to[0]=soft(dx*.3,H*.06);to[1]=soft(dy*.3,H*.06);to[2]=soft(-dy/H*80-gy*9,26);to[3]=soft(dx/H*80+gx*9,26);to[4]=soft((gx*dy-gy*dx)/H*75,18);tGo()}
+/* press on a piece: a mouse lifts once it moves; a finger lifts after a short hold (a quick swipe still changes piece) */
+document.addEventListener("pointerdown",e=>{if(e.button||lifted)return;const el=e.target.closest(".stage .art");if(!el)return;
+  press={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.pointerType};liftedClick=false;clearTimeout(holdT);
+  if(e.pointerType!=="mouse")holdT=setTimeout(()=>{if(press&&!lifted){lift({clientX:press.x,clientY:press.y});sx=null}},220)});
+addEventListener("pointermove",e=>{if(!press||e.pointerId!==press.id)return;
+  if(lifted){if(hold)tPull(e);return}
+  const d=Math.hypot(e.clientX-press.x,e.clientY-press.y);
+  if(press.t==="mouse"){if(d>5)lift(e)}else if(d>10){clearTimeout(holdT);press=null}});
+const release=e=>{if(!press||e.pointerId!==press.id)return;clearTimeout(holdT);press=null;if(lifted)closeZ()};
+document.addEventListener("dragstart",e=>{if(e.target.closest(".stage .art"))e.preventDefault()});
+addEventListener("pointerup",release);addEventListener("pointercancel",release);
+addEventListener("blur",()=>{if(lifted){press=null;closeZ()}});
 addEventListener("keydown",e=>{if(zv.classList.contains("on")){if(e.key==="Escape")closeZ();return}if(ab.classList.contains("on")&&e.key!=="Escape")return;{const k={ArrowLeft:"prev",ArrowRight:"next"}[e.key];if(k&&!idx.classList.contains("on")){const b=$(k);b.classList.add("press");setTimeout(()=>b.classList.remove("press"),140)}}if(e.key==="ArrowRight")show(cur+1,1);if(e.key==="ArrowLeft")show(cur-1,-1);if(e.key==="Escape"){setIdx(false);setAb(false)}});
 let sx=null;const st=$("stage");
 st.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-st.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1),d<0?1:-1);sx=null});
+st.addEventListener("touchend",e=>{if(sx===null||lifted||liftedClick)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1),d<0?1:-1);sx=null});
 /* autoplay: cycles until the visitor touches anything */
 let auto=setInterval(()=>{if(!document.hidden)show(cur+1,1)},6000);
 const stopAuto=()=>{if(!auto)return;clearInterval(auto);auto=null;["pointerdown","keydown","wheel","touchstart"].forEach(t=>removeEventListener(t,stopAuto,true))};
