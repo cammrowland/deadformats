@@ -149,10 +149,10 @@ body.dk #about img{filter:brightness(0)}
  .bar b{font-size:18px;overflow:hidden;text-overflow:ellipsis}
  aside{grid-row:3;grid-column:1;border-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:0 0 24px;overflow:visible}
  aside h3{display:none}
- aside ol{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 14px;scrollbar-width:none;height:104px;align-items:stretch;-webkit-mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+ aside ol{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 14px;scrollbar-width:none;height:104px;align-items:center;-webkit-mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
  aside li{flex:0 0 auto;min-width:170px;max-width:300px;scroll-snap-align:center}
  aside li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
- aside li button{height:100%;grid-template-columns:26px minmax(0,1fr);align-content:start}
+ aside li button{height:auto;padding:10px 16px 11px 14px;grid-template-columns:30px minmax(0,1fr)}
  aside li small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .note{display:none}
  #idx{inset:56px 0 0;padding:16px 14px 40px}
@@ -401,13 +401,13 @@ function grooveDraw(el,tip,turn,spin,far){if(!el)return;const r=Math.PI/180;let[
 /* where the bare vinyl starts (label edge) and where the grooves start, as a fraction of the disc radius, measured from the
    record images: 12" records by default, the 7" singles have a much bigger label and a smaller grooved band */
 const VZ={"gallery27_26a42015":[.555,.712],"gallery37_c6a39df3":[.555,.712]},vz=f=>VZ[f]||[.344,.445];
-const vMask=L=>{const m=`radial-gradient(circle closest-side,transparent ${(L*100-1).toFixed(1)}%,#000 ${(L*100+.3).toFixed(1)}%,#000 97.5%,transparent 99.5%)`;return{webkitMask:m,mask:m}};
+const vMask=L=>{const m=`radial-gradient(circle closest-side,transparent ${(L*100-.5).toFixed(1)}%,#000 ${(L*100+.1).toFixed(1)}%,#000 97.5%,transparent 99.5%)`;return{webkitMask:m,mask:m}};
 const grooveTex=(()=>{const memo={},copy=m=>{const c=document.createElement("canvas");c.width=c.height=m.width;c.getContext("2d").drawImage(m,0,0);return c};return (d,G=.445)=>{d=1000;/* one texture for every size, so the resting and lifted record show exactly the same streaks */const key=G;if(memo[key])return copy(memo[key]);
   const c=document.createElement("canvas");c.width=c.height=d;const x=c.getContext("2d"),im=x.createImageData(d,d),R=d/2,N=Math.ceil(R)+2,f=new Float32Array(N);
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const ph=[0,1,2,3].map(()=>rnd()*6.28),pr=[3.1,4.7,7.3,11.9].map(p=>p*d/900+1.6);
   for(let i=0;i<N;i++){let v=0;for(let k=0;k<4;k++)v+=Math.sin(i/pr[k]*6.28+ph[k])*(k?.5:.8);f[i]=Math.max(0,v*.45+(rnd()-.5)*.9)}
   for(let i=1;i<N-1;i++)f[i]=(f[i-1]+2*f[i]+f[i+1])/4;
-  const gaps=[.05,.21,.39,.57,.74].map(g=>(G+(1-G)*g+.02)*R);let avg=0;{let n=0;for(let i=Math.floor(R*(G+.015));i<R*.95;i++){avg+=f[i];n++}avg=avg/n*.85}
+  const gaps=[.05,.21,.39,.57,.74].map(g=>(G+(1-G)*g+.02)*R);let avg=0;{let n=0;for(let i=Math.floor(R*(G+.015));i<R*.95;i++){avg+=f[i];n++}avg=avg/n*2.2}
   for(let y=0;y<d;y++)for(let xx=0;xx<d;xx++){const r=Math.hypot(xx-R+.5,y-R+.5);if(r>R)continue;const i0=Math.floor(r),t=r-i0;let v=f[i0]*(1-t)+f[i0+1]*t;
     for(const g of gaps){const dd=Math.abs(r-g);if(dd<d*.004)v*=dd/(d*.004)}{const t=Math.max(0,Math.min(1,(r/R-G)/.015));v=v*t+avg*(1-t)}/* the smooth run-out ring round the label has no grooves: an even sheen of the same strength */const o=(y*d+xx)*4;im.data[o]=225;im.data[o+1]=232;im.data[o+2]=240;im.data[o+3]=Math.min(255,v*150)}
   x.putImageData(im,0,0);memo[key]=c;return copy(c)}})();
