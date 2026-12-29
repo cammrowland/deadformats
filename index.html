@@ -35,8 +35,8 @@ body.ix{--c:#e8e5df;--ink:#161616}
 .pill:hover,.pill[aria-pressed=true]{background:var(--ink);color:var(--c)}
 
 /* stage */
-.stage{position:relative;display:grid;place-items:center;overflow:hidden;padding:10px 30px}
-.art{--dx:70px;position:relative;max-width:min(86%,1100px);max-height:calc(100dvh - 128px - 56px);width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgb(0 0 0/.35));animation:in .7s cubic-bezier(.2,.8,.2,1)}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;overflow:clip visible;padding:10px 30px}
+.art{--dx:70px;position:relative;max-width:min(86%,1100px);max-height:calc(100dvh - 128px - 56px);width:auto;height:auto;object-fit:contain;filter:drop-shadow(10px 18px 14px rgb(0 0 0/.34));animation:in .7s cubic-bezier(.2,.8,.2,1)}
 .recw{max-width:none!important;max-height:none!important;padding:0;display:block}
 .recw{position:relative;transition:width .8s cubic-bezier(.3,.7,.2,1),height .8s cubic-bezier(.3,.7,.2,1)}
 .recw img{position:absolute;max-width:none;display:block;transition:width .8s cubic-bezier(.3,.7,.2,1),height .8s cubic-bezier(.3,.7,.2,1),left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1),transform .8s cubic-bezier(.3,.7,.2,1)}
@@ -44,6 +44,13 @@ body.ix{--c:#e8e5df;--ink:#161616}
 .recw.init,.recw.init img{transition:none!important}
 body.tlx .recw,body.tlx .recw img{transition-duration:.45s}
 .recw .v{z-index:0;transform:translateX(var(--tx)) rotate(var(--rot))}
+.recw .vs{position:absolute;z-index:0;border-radius:50%;pointer-events:none;transform:translateX(var(--tx));transition:transform .8s cubic-bezier(.3,.7,.2,1),left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1),width .8s cubic-bezier(.3,.7,.2,1),height .8s cubic-bezier(.3,.7,.2,1)}
+.recw .vg{z-index:0;transform:translateX(var(--tx));transition:transform .8s cubic-bezier(.3,.7,.2,1),left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1),width .8s cubic-bezier(.3,.7,.2,1),height .8s cubic-bezier(.3,.7,.2,1)}
+.recw[aria-pressed=true] .vs,.recw[aria-pressed=true] .vg{transform:none}
+.recw.init .vg{transition:none}
+body.tlx .recw .vg{transition-duration:.45s}
+.recw.init .vs{transition:none}
+body.tlx .recw .vs{transition-duration:.45s}
 .recw[aria-pressed=true] .v{transform:none}
 @keyframes in{from{opacity:0;transform:translateX(var(--dx))}}
 .nav{position:absolute;top:50%;translate:0 -50%;width:50px;height:50px;border-radius:9px;border:2px solid currentColor;border-bottom-width:5px;font-size:22px;line-height:1;z-index:2;opacity:.45;transition:transform .08s,border-bottom-width .08s,opacity .15s}
@@ -56,14 +63,18 @@ body.tlx .recw,body.tlx .recw img{transition-duration:.45s}
 #zv.on{display:block}
 #zbg{position:absolute;inset:0;background:var(--c)}
 #zw{position:absolute;left:0;top:0;transform-origin:0 0}
-#zcast{position:absolute;inset:6px;background:rgb(0 0 0/.45);filter:blur(24px);transform:translate(10px,24px);pointer-events:none}
-#zcard{position:absolute;inset:0;box-shadow:3px 6px 14px rgb(0 0 0/.3);overflow:hidden}
-#zcard.rec{overflow:visible;box-shadow:none;filter:drop-shadow(3px 6px 10px rgb(0 0 0/.3))}
+#zcast{position:absolute;inset:6px;background:rgb(0 0 0/.45);filter:blur(24px);transform:translate(10px,24px);transform-origin:0 0;pointer-events:none}
+#zcard{position:absolute;inset:0;box-shadow:5px 8px 10px rgb(0 0 0/.28);overflow:hidden}
+#zcard.rec{overflow:visible;box-shadow:none;filter:drop-shadow(5px 8px 8px rgb(0 0 0/.28))}
 #zcard.rec img{position:absolute;max-width:none;display:block}
 #zcard.rec .zs{left:0;top:0;z-index:1;border-radius:4px}
 #zcard.rec #zshine{z-index:2;border-radius:4px}
-#zcast.rec{display:none}
+#zcast.rec{inset:0;background:none}
+#zcast.rec i{position:absolute;background:rgb(0 0 0/.45)}
 #zshine{position:absolute;inset:0;pointer-events:none}
+#zgroove,.recw .vg{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle closest-side,transparent 33.6%,#000 34.8%,#000 97.5%,transparent 99.5%);mask:radial-gradient(circle closest-side,transparent 33.6%,#000 34.8%,#000 97.5%,transparent 99.5%)}
+#zcard .zvs{position:absolute;border-radius:50%;pointer-events:none}
+#zgroove canvas,.recw .vg canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 #zleaf{position:absolute;pointer-events:none;visibility:hidden}
 .bends #zleaf{visibility:visible}
 .bends #zcard img,.bends #zshine{opacity:0}
@@ -101,7 +112,7 @@ aside li span:first-child{font-weight:600;font-size:14px}
 #idx button{text-align:left}
 #idx .t{aspect-ratio:1;display:grid;place-items:center;transition:transform .25s}
 #idx button:hover .t{transform:translateY(-4px) rotate(-1deg)}
-#idx img{max-width:92%;max-height:92%;object-fit:contain;filter:drop-shadow(0 8px 10px rgb(0 0 0/.3))}
+#idx img{max-width:92%;max-height:92%;object-fit:contain;filter:drop-shadow(4px 7px 6px rgb(0 0 0/.3))}
 #idx p{margin:8px 0 0;font-weight:700}
 #idx small{display:block;font-weight:400;opacity:.75}
 .note{position:fixed;left:50%;bottom:8px;translate:-50% 0;font-size:13px;opacity:.7;white-space:nowrap;pointer-events:none}
@@ -234,6 +245,8 @@ $("grid").innerHTML=all.map((a,i)=>`<button data-i="${i}" style="--n:${Math.min(
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 let cur=-1,first=true,open=false;
 const LAY={"gallery01_2cd612af":[954,955,944,468.75,5.57,459.75,470.78],"gallery02_7815ec21":[954,955,944,468.38,5.05,459.38,471.03],"gallery09_556f88a4":[954,955,944,468.75,6.0,459.75,470.66],"gallery11_80b2183c":[954,955,944,468.38,5.45,459.38,471.03],"gallery12_090397f8":[953,955,944,467.62,5.45,459.62,471.03],"gallery15_f06c3d8b":[954,955,944,468.75,5.57,459.75,470.78],"gallery16_cd6ceaf6":[954,955,944,468.75,5.6,459.75,470.77],"gallery19_739cc6de":[954,955,944,468.38,5.45,459.38,471.03],"gallery20_bf8d183d":[954,955,944,468.75,5.57,459.75,470.78],"gallery22_19850470":[954,955,944,468.38,5.05,459.38,471.03],"gallery23_9a0d5e52":[954,955,944,468.75,5.57,459.75,470.78],"gallery25_ec7a805c":[954,955,944,468.75,5.57,459.75,470.78],"gallery27_26a42015":[954,955,944,468.75,5.6,459.75,470.77],"gallery29_ea06012d":[951,952,941,466.88,5.3,457.88,469.52],"gallery34_e0651f3d":[953,955,944,467.62,5.45,459.62,471.03],"gallery35_63d2f122":[954,955,944,468.38,5.45,459.38,471.03],"gallery36_03382f38":[954,955,944,468.38,5.45,459.38,471.03],"gallery37_c6a39df3":[954,955,944,468.75,5.6,459.75,470.77],"gallery38_762fd26d":[953,955,944,467.62,5.45,459.62,471.03]};
+/* the sleeve casts a soft shadow onto the record only, falling right of its edge (e = edge position inside the disc box, h = sleeve height) */
+const sleeveShade=(e,h)=>{const u=h/700;return`linear-gradient(to right,transparent ${e-1}px,rgb(0 0 0/.5) ${e}px,rgb(0 0 0/.28) ${e+4*u}px,rgb(0 0 0/.1) ${e+11*u}px,transparent ${e+22*u}px)`};
 const fit=()=>{const el=$("art");if(!el?.classList.contains("recw"))return;const st=$("stage"),wide=matchMedia("(min-width:861px)").matches;
   const aH=wide?innerHeight-184:st.clientHeight-70,aW=wide?Math.min((innerWidth-(document.body.classList.contains("tl-off")?0:300)-60)*.86,1100):st.clientWidth-28;
   const [sw,sh,ds,dl,dt,sl,R]=LAY[el.dataset.f],ow=Math.max(sw,dl+ds),k=Math.min(aH/sh,aW/(open?ow:sw)),px=v=>v+"px";
@@ -241,7 +254,9 @@ const fit=()=>{const el=$("art");if(!el?.classList.contains("recw"))return;const
   const S=el.querySelector(".s"),V=el.querySelector(".v");
   S.style.width=px(Math.floor(sw*k));S.style.height=px(Math.floor(sh*k));
   V.style.left=px(dl*k);V.style.top=px(dt*k);V.style.width=V.style.height=px(ds*k);
-  const d=sl;V.style.setProperty("--tx",px(-d*k));V.style.setProperty("--rot",(-d/R*180/Math.PI).toFixed(1)+"deg")};
+  const VG=el.querySelector(".vg");if(VG){Object.assign(VG.style,{left:px(dl*k),top:px(dt*k),width:px(ds*k),height:px(ds*k)});const[L,G]=vz(el.dataset.f);Object.assign(VG.style,vMask(L));if(!VG.firstChild){VG.replaceChildren(grooveTex(ds*k,G))}grooveDraw(VG,0,0,0,0)}
+  const VS=el.querySelector(".vs");if(VS){Object.assign(VS.style,{left:px(dl*k),top:px(dt*k),width:px(ds*k),height:px(ds*k),background:sleeveShade((sw-dl)*k,sh*k)})}
+  const d=sl;el.style.setProperty("--tx",px(-d*k));el.style.setProperty("--rot",(-d/R*180/Math.PI).toFixed(1)+"deg")};
 addEventListener("resize",fit);
 const show=(i,d)=>{
   i=(i+all.length)%all.length; if(i===cur)return; if(d===undefined)d=cur<0?1:Math.sign(i-cur); cur=i;
@@ -250,7 +265,7 @@ const show=(i,d)=>{
   document.documentElement.style.setProperty("--ink",dk?"#151515":"#f5f1e8");
   document.body.classList.toggle("dk",dk);
   const old=$("art");let el;
-  if(a.rec){el=document.createElement("button");el.className="art recw";el.setAttribute("aria-label","Pull the record out of the "+a.t+" sleeve");el.setAttribute("aria-pressed","false");el.innerHTML='<img class="v" alt=""><img class="s" alt="">';el.querySelector(".v").src=a.f+"_v.webp";const sl=el.querySelector(".s");sl.src=a.f+"_s.webp";sl.alt=a.t+" record sleeve";}
+  if(a.rec){el=document.createElement("button");el.className="art recw";el.setAttribute("aria-label","Pull the record out of the "+a.t+" sleeve");el.setAttribute("aria-pressed","false");el.innerHTML='<img class="v" alt=""><i class="vg"></i><i class="vs"></i><img class="s" alt="">';el.querySelector(".v").src=a.f+"_v.webp";const sl=el.querySelector(".s");sl.src=a.f+"_s.webp";sl.alt=a.t+" record sleeve";}
   else{el=document.createElement("img");el.className="art";el.src=a.f+".webp";el.alt=a.t+" poster";}
   el.querySelectorAll("img").forEach(i=>i.draggable=false);if(el.tagName==="IMG")el.draggable=false;el.id="art";el.dataset.f=a.f;el.style.setProperty("--dx",(d<0?-70:70)+"px");old.replaceWith(el);
   open=false;if(a.rec){el.classList.add("init");fit();el.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("init")))}
@@ -275,9 +290,9 @@ ib.addEventListener("click",()=>setIdx(!idx.classList.contains("on")));
 $("prev").addEventListener("click",()=>show(cur-1,-1));
 $("next").addEventListener("click",()=>show(cur+1,1));
 /* lift: grab a piece and it rises into a clean, enlarged view, tilting like a stiff print in the hand; let go and it settles back */
-const zv=$("zv"),zw=$("zw"),zc=$("zcard"),zcast=$("zcast"),zbg=$("zbg");let zsh=null;
+const zv=$("zv"),zw=$("zw"),zc=$("zcard"),zcast=$("zcast"),zbg=$("zbg");let zsh=null,zgv=null;
 const calm=matchMedia("(prefers-reduced-motion: reduce)");
-let Z={w:0,h:0,x:0,y:0},lifted=false,zBusy=false,src=null,press=null,liftedClick=false,holdT=0;
+let closing=false,Z={w:0,h:0,x:0,y:0},lifted=false,zBusy=false,src=null,press=null,liftedClick=false,holdT=0;
 const zT=()=>`translate(${Z.x}px,${Z.y}px)`;
 const zRun=up=>{const ms=calm.matches?160:up?480:420,r=src.getBoundingClientRect(),ft=`translate(${r.left}px,${r.top}px) scale(${r.width/Z.w})`,
   opt={duration:ms,easing:up?"cubic-bezier(.32,0,.12,1)":"cubic-bezier(.4,0,.2,1)",fill:"both"},pair=(a,b)=>up?[a,b]:[b,a];
@@ -286,20 +301,31 @@ const zRun=up=>{const ms=calm.matches?160:up?480:420,r=src.getBoundingClientRect
 const zClear=()=>[zbg,zw].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
 const build=()=>{const a=all[cur],r=src.getBoundingClientRect(),pad=innerWidth<861?16:56,k=Math.min((innerWidth-pad*2)/r.width,(innerHeight-pad*2)/r.height);
   Z.w=r.width*k;Z.h=r.height*k;Z.x=(innerWidth-Z.w)/2;Z.y=(innerHeight-Z.h)/2;zw.style.width=Z.w+"px";zw.style.height=Z.h+"px";zw.style.transform=zT();
-  zc.replaceChildren();zsh=document.createElement("div");zsh.id="zshine";
-  if(a.rec){const[sw,sh,ds,dl,dt]=LAY[a.f],q=Z.h/sh,S=new Image(),V=new Image();zc.className="rec";zcast.className="rec";paper=null;
+  zc.replaceChildren();zgv=null;zsh=document.createElement("div");zsh.id="zshine";
+  if(a.rec){const[sw,sh,ds,dl,dt]=LAY[a.f],q=Z.h/sh,S=new Image(),V=new Image();zc.className="rec";zcast.className="rec";paper=null;{const sl=document.createElement("i");Object.assign(sl.style,{left:"6px",top:"6px",width:sw*q-12+"px",height:Z.h-12+"px"});zcast.replaceChildren(sl);if(open){const dc=document.createElement("i");Object.assign(dc.style,{left:dl*q+6+"px",top:dt*q+6+"px",width:ds*q-12+"px",height:ds*q-12+"px",borderRadius:"50%"});zcast.prepend(dc)}}
     S.className="zs";S.src=src.querySelector(".s").src;S.alt="";S.style.width=sw*q+"px";S.style.height=Z.h+"px";
     zsh.style.width=sw*q+"px";zsh.style.right="auto";
-    if(open){V.src=src.querySelector(".v").src;V.alt="";Object.assign(V.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});zc.append(V)}
+    if(open){V.src=src.querySelector(".v").src;V.alt="";Object.assign(V.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});zgv=document.createElement("div");zgv.id="zgroove";zgv.append(grooveTex(ds*q,vz(a.f)[1]));Object.assign(zgv.style,vMask(vz(a.f)[0]));Object.assign(zgv.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px"});const VS=document.createElement("i");VS.className="zvs";Object.assign(VS.style,{left:dl*q+"px",top:dt*q+"px",width:ds*q+"px",height:ds*q+"px",background:sleeveShade((sw-dl)*q,Z.h)});zc.append(V,zgv,VS)}
     zc.append(S,zsh);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a)S.src=H.src};H.src=a.f+"_z.webp"}
-  else{const I=new Image();zc.className="";zcast.className="";I.src=src.src;I.alt="";I.id="zimg";zc.append(I,zsh);limp(src);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a){I.src=H.src;try{if(paper)paper.picture(H)}catch{}}};H.src=a.f+"_z.webp"}};
+  else{const I=new Image();zc.className="";zcast.className="";zcast.replaceChildren();I.src=src.src;I.alt="";I.id="zimg";zc.append(I,zsh);limp(src);const H=new Image();H.onload=()=>{if(lifted&&all[cur]===a){I.src=H.src;try{if(paper)paper.picture(H)}catch{}}};H.src=a.f+"_z.webp"}};
 const lift=e=>{if(lifted||zBusy)return;src=$("art");if(!src)return;lifted=true;zBusy=true;liftedClick=true;build();
   zv.classList.add("on");zv.setAttribute("aria-hidden","false");src.style.visibility="hidden";
   const r=zw.getBoundingClientRect(),H=Z.h;hold={x:e.clientX,y:e.clientY,gx:(press.x-(src.getBoundingClientRect().left+src.getBoundingClientRect().width/2))/src.getBoundingClientRect().height,gy:(press.y-(src.getBoundingClientRect().top+src.getBoundingClientRect().height/2))/src.getBoundingClientRect().height};
-  hold.x=press.x;hold.y=press.y;piv=[hold.gx*Z.h,hold.gy*Z.h];spring=[300,30];tPull(e);
+  tDraw();hold.x=press.x;hold.y=press.y;piv=[hold.gx*Z.h,hold.gy*Z.h];spring=[300,30];tPull(e);
+  {const k=src.getBoundingClientRect().width/Z.w,rec=zc.classList.contains("rec"),ms=calm.matches?160:480,o={duration:ms,easing:"cubic-bezier(.32,0,.12,1)"};
+    zw.animate([{filter:`drop-shadow(${10/k}px ${18/k}px ${14/k}px rgb(0 0 0/.34))`},{filter:"drop-shadow(0 0 0 rgb(0 0 0/0))"}],o);zcast.animate([{opacity:0},{opacity:zcast.style.opacity||1}],o);
+    if(rec||!paper)zc.animate(rec?[{filter:"drop-shadow(0 0 0 rgb(0 0 0/0))"},{filter:"drop-shadow(5px 8px 8px rgb(0 0 0/.28))"}]:[{boxShadow:"0 0 0 rgb(0 0 0/0)"},{boxShadow:"5px 8px 10px rgb(0 0 0/.28)"}],o)}
   zRun(true).catch(()=>{}).then(()=>{zClear();zBusy=false})};
-const closeZ=async()=>{if(!lifted)return;hold=null;bk*=.5;to.fill(0);spring=[420,41];tGo();zClear();zBusy=true;
-  await zRun(false).catch(()=>{});tRest();zw.classList.remove("bends");if(paper){try{if(paper.ok)paper.free()}catch{}paper=null}if(src)src.style.visibility="";zv.classList.remove("on");zv.setAttribute("aria-hidden","true");zClear();lifted=false;zBusy=false};
+/* Letting go: the piece shrinks back from wherever it is, and its shadows turn into the exact shadow it has at rest, so the hand-off is invisible. */
+const closeZ=async()=>{if(!lifted)return;closing=true;hold=null;bk*=.5;to.fill(0);spring=[420,41];tGo();
+  const cs=getComputedStyle(zw).transform,bo=getComputedStyle(zbg).opacity,co=getComputedStyle(zcast).opacity,rec=zc.classList.contains("rec");zClear();zBusy=true;
+  const r=src.getBoundingClientRect(),k=r.width/Z.w,ms=calm.matches?180:480,opt={duration:ms,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"};
+  const end=calm.matches?zw.animate([{opacity:1},{opacity:0}],opt):zw.animate([{transform:cs&&cs!=="none"?cs:zT()},{transform:`translate(${r.left}px,${r.top}px) scale(${k})`}],opt);
+  zbg.animate([{opacity:bo},{opacity:0}],{...opt,duration:ms*.8,delay:ms*.2});
+  zw.animate([{filter:"drop-shadow(0 0 0 rgb(0 0 0/0))"},{filter:`drop-shadow(${10/k}px ${18/k}px ${14/k}px rgb(0 0 0/.34))`}],opt);
+  zcast.animate([{opacity:co},{opacity:0}],opt);
+  if(rec||!paper)zc.animate(rec?[{filter:"drop-shadow(5px 8px 8px rgb(0 0 0/.28))"},{filter:"drop-shadow(0 0 0 rgb(0 0 0/0))"}]:[{boxShadow:"5px 8px 10px rgb(0 0 0/.28)"},{boxShadow:"0 0 0 rgb(0 0 0/0)"}],opt);
+  await end.finished.catch(()=>{});closing=false;tRest();for(const e of [zc,zcast,zgv].filter(Boolean))e.getAnimations().forEach(a=>a.cancel());zw.classList.remove("bends");if(paper){try{if(paper.ok)paper.free()}catch{}paper=null}if(src)src.style.visibility="";zv.classList.remove("on");zv.setAttribute("aria-hidden","true");zClear();lifted=false;zBusy=false};
 /* A poster is a loose sheet: while held it is drawn as a bending sheet (WebGL), at rest the plain image shows. Records stay stiff. */
 const flexible=canvas=>{const gl=canvas.getContext("webgl2",{antialias:true,alpha:true,powerPreference:"low-power"});if(!gl)return null;
   const VS=`#version 300 es
@@ -343,19 +369,66 @@ function flex(dt){let goal=0;
   if(hold){let vx=sp[3],vy=-sp[2];const v=Math.hypot(vx,vy),lean=Math.hypot(at[2],at[3]);
     if(v>8){if(vx*fe[0]+vy*fe[1]<0){vx=-vx;vy=-vy}const m=Math.min(1,dt*9),a=fe[0]+(vx/v-fe[0])*m,b=fe[1]+(vy/v-fe[1])*m,L=Math.hypot(a,b)||1;fe=[a/L,b/L]}
     goal=-Math.min(.6,.06+lean*.012+v*.0024)}
-  const w=hold?15:14,z=zBusy?.45:hold?.5:.26;bkv+=(w*w*(goal-bk)-2*z*w*bkv)*dt;bk+=bkv*dt}
+  const w=closing?24:hold?15:14,z=closing?1:zBusy?.45:hold?.5:.26;bkv+=(w*w*(goal-bk)-2*z*w*bkv)*dt;bk+=bkv*dt}
 
 /* tilt spring: a pull tips it, a pull near an edge turns it, letting go brings it back. Light from the top left. */
 const at=[0,0,0,0,0],sp=[0,0,0,0,0],to=[0,0,0,0,0];let hold=null,spring=[140,16],tf=0,tl=0;
 const soft=(v,m)=>m*Math.tanh(v/m);
-function tRest(){cancelAnimationFrame(tf);tf=0;hold=null;bk=bkv=0;[at,sp,to].forEach(a=>a.fill(0));for(const e of [zc,zcast,zsh])if(e){e.style.transform="";if(e===zsh)e.style.background=""}}
+function tRest(){cancelAnimationFrame(tf);tf=0;hold=null;bk=bkv=0;[at,sp,to].forEach(a=>a.fill(0));for(const e of [zc,zcast,zsh])if(e){e.style.transform="";if(e===zsh)e.style.background=""}zcast.style.filter=zcast.style.opacity=""}
 function tDraw(){const[x,y,tip,turn,spin]=at,H=Z.h,far=Math.min(1,Math.hypot(tip,turn)/30),r=Math.PI/180;
   zc.style.transform=`perspective(${H*2.1}px) translate(${x}px,${y}px) rotateX(${tip}deg) rotateY(${turn}deg) rotateZ(${spin}deg) scale(${1-.06*far})`;
   if(paper&&!paper.ok){paper=null;zw.classList.remove("bends")}
   if(paper){paper.fit(Z.w,H);paper.draw({x,y,tip,turn,spin,scale:1-.06*far,k:bk/H,e:fe,piv});zw.classList.add("bends")}
-  zcast.style.transform=`translate(${10+x-turn*H*.0012}px,${24+y+tip*H*.0012+far*H*.02}px) rotate(${spin}deg) scale(${Math.cos(turn*r)},${Math.cos(tip*r)})`;
+  castDraw(x,y,tip,turn,spin,1-.06*far);grooveDraw(zgv,tip,turn,spin,far);
   const dim=Math.max(0,Math.min(.3,(turn-tip)*.0062)),lit=Math.max(0,Math.min(.22,(tip-turn)*.0055));
   if(zsh)zsh.style.background=`linear-gradient(${Math.atan2(turn,tip)||0}rad,rgba(16,20,19,${.12*far+dim}),rgba(16,20,19,${dim*.35}) 62%),linear-gradient(118deg,rgba(255,255,255,${lit}),rgba(255,255,255,${lit*.25}) 70%)`}
+/* The cast shadow is worked out per corner: the piece floats DEP above the wall, the light is above-left and in front,
+   so a corner raised toward you throws its shadow further down-right and a corner pressed back tucks its shadow in under it. */
+/* Vinyl sheen: the grooves are circles, so a lit record shows two soft opposite wedges of light (a bow-tie) lined up with the
+   light's half-vector as seen in the disc's own plane. Tilting swings the wedges round and changes how bright they are. */
+const LH=(()=>{const l=[-.3,-.5,.84],n=Math.hypot(...l),h=[l[0]/n,l[1]/n,l[2]/n+1],m=Math.hypot(...h);return h.map(v=>v/m)})(),HP0=Math.hypot(LH[0],LH[1]);
+function grooveDraw(el,tip,turn,spin,far){if(!el)return;const r=Math.PI/180;let[x,y,z]=LH;
+  const ca=Math.cos(tip*r),sa=Math.sin(tip*r),cb=Math.cos(turn*r),sb=Math.sin(turn*r),cg=Math.cos(spin*r),sg=Math.sin(spin*r);
+  [y,z]=[y*ca+z*sa,-y*sa+z*ca];[x,z]=[x*cb-z*sb,x*sb+z*cb];[x,y]=[x*cg+y*sg,-x*sg+y*cg];
+  const hp=Math.hypot(x,y),ang=Math.atan2(y,x)/r+90,a=Math.max(.05,Math.min(.26,.07+1.1*Math.abs(hp-HP0)+.07*far)),w=40+20*(1-Math.min(1,hp/.6));
+  /* broad, soft fans of cool grey (one side a little stronger), fine groove streaks inside them, and a faint overall lift */
+  const g=(al)=>`rgba(205,214,224,${al.toFixed(3)})`,fan=(o,k)=>`${g(0)} ${o-w}deg,${g(a*k*.35)} ${o-w*.55}deg,${g(a*k*.8)} ${o-w*.2}deg,${g(a*k)} ${o}deg,${g(a*k*.8)} ${o+w*.2}deg,${g(a*k*.35)} ${o+w*.55}deg,${g(0)} ${o+w}deg`;
+  el.style.background=`conic-gradient(from ${ang-90}deg,${g(0)} 0deg,${fan(90,1)},${g(0)} 180deg,${fan(270,.6)},${g(0)} 360deg),radial-gradient(circle at ${50+x*40}% ${50+y*40}%,${g(.04+.05*far)},${g(.015)} 75%)`;
+  const m=`conic-gradient(from ${ang-90}deg,transparent ${90-w}deg,#000 90deg,transparent ${90+w}deg,transparent ${270-w}deg,rgb(0 0 0/.6) 270deg,transparent ${270+w}deg)`,gi=el.firstChild;
+  if(gi){gi.style.webkitMaskImage=gi.style.maskImage=m;gi.style.opacity=Math.min(1,a*3.2).toFixed(3)}}
+/* Groove streaks, drawn once at the size the disc is shown: brightness varies irregularly with the radius (no even
+   spacing, so no moire against the screen's pixels), softened a little, with the quiet gaps between tracks. */
+/* where the bare vinyl starts (label edge) and where the grooves start, as a fraction of the disc radius, measured from the
+   record images: 12" records by default, the 7" singles have a much bigger label and a smaller grooved band */
+const VZ={"gallery27_26a42015":[.555,.712],"gallery37_c6a39df3":[.555,.712]},vz=f=>VZ[f]||[.344,.445];
+const vMask=L=>{const m=`radial-gradient(circle closest-side,transparent ${(L*100-1).toFixed(1)}%,#000 ${(L*100+.3).toFixed(1)}%,#000 97.5%,transparent 99.5%)`;return{webkitMask:m,mask:m}};
+const grooveTex=(()=>{const memo={},copy=m=>{const c=document.createElement("canvas");c.width=c.height=m.width;c.getContext("2d").drawImage(m,0,0);return c};return (d,G=.445)=>{d=1000;/* one texture for every size, so the resting and lifted record show exactly the same streaks */const key=G;if(memo[key])return copy(memo[key]);
+  const c=document.createElement("canvas");c.width=c.height=d;const x=c.getContext("2d"),im=x.createImageData(d,d),R=d/2,N=Math.ceil(R)+2,f=new Float32Array(N);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const ph=[0,1,2,3].map(()=>rnd()*6.28),pr=[3.1,4.7,7.3,11.9].map(p=>p*d/900+1.6);
+  for(let i=0;i<N;i++){let v=0;for(let k=0;k<4;k++)v+=Math.sin(i/pr[k]*6.28+ph[k])*(k?.5:.8);f[i]=Math.max(0,v*.45+(rnd()-.5)*.9)}
+  for(let i=1;i<N-1;i++)f[i]=(f[i-1]+2*f[i]+f[i+1])/4;
+  const gaps=[.05,.21,.39,.57,.74].map(g=>(G+(1-G)*g+.02)*R);let avg=0;{let n=0;for(let i=Math.floor(R*(G+.015));i<R*.95;i++){avg+=f[i];n++}avg=avg/n*.85}
+  for(let y=0;y<d;y++)for(let xx=0;xx<d;xx++){const r=Math.hypot(xx-R+.5,y-R+.5);if(r>R)continue;const i0=Math.floor(r),t=r-i0;let v=f[i0]*(1-t)+f[i0+1]*t;
+    for(const g of gaps){const dd=Math.abs(r-g);if(dd<d*.004)v*=dd/(d*.004)}{const t=Math.max(0,Math.min(1,(r/R-G)/.015));v=v*t+avg*(1-t)}/* the smooth run-out ring round the label has no grooves: an even sheen of the same strength */const o=(y*d+xx)*4;im.data[o]=225;im.data[o+1]=232;im.data[o+2]=240;im.data[o+3]=Math.min(255,v*150)}
+  x.putImageData(im,0,0);memo[key]=c;return copy(c)}})();
+let castB=18;
+function castDraw(x,y,tip,turn,spin,sc){const W=Z.w,H=Z.h,r=Math.PI/180,DEP=H*.1,P=H*2.1,lx=15/DEP,ly=22/DEP,
+  ca=Math.cos(tip*r),sa=Math.sin(tip*r),cb=Math.cos(turn*r),sb=Math.sin(turn*r),cg=Math.cos(spin*r),sg=Math.sin(spin*r),
+  ox=zcast.offsetLeft,oy=zcast.offsetTop,w=zcast.offsetWidth,h=zcast.offsetHeight;
+  const kk=paper?bk/H:0,pt=(u,v)=>{let px=ox+u-W/2,py=oy+v-H/2,pz=0;
+    if(Math.abs(kk)>1e-7){const dx=px-piv[0],dy=py-piv[1],ss=dx*fe[0]+dy*fe[1],an=kk*ss,dd=Math.sin(an)/kk-ss;px+=fe[0]*dd;py+=fe[1]*dd;pz=(1-Math.cos(an))/kk}
+    px*=sc;py*=sc;pz*=sc;
+    [px,py]=[px*cg-py*sg,px*sg+py*cg];[px,pz]=[px*cb+pz*sb,-px*sb+pz*cb];[py,pz]=[py*ca-pz*sa,py*sa+pz*ca];
+    const ht=Math.max(DEP*.04,DEP+pz),m=P/(P-pz);return{ht,X:(px+x)*m+W/2+ht*lx-ox,Y:(py+y)*m+H/2+ht*ly-oy}};
+  /* the blur is worked out first for this frame; then each corner is pulled in by however much of that blur its own
+     shadow offset can't cover, so a corner pressed back toward the wall never shows blur on the side facing the light */
+  const C=[[0,0,1,1],[w,0,-1,1],[w,h,-1,-1],[0,h,1,-1]],hts=C.map(([u,v])=>pt(u,v).ht),hs=hts.reduce((p,c)=>p+c,0),lift=hs/4/DEP;
+  castB=Math.min(30,12+8*lift);
+  const q=C.map(([u,v,su,sv],i)=>{const n=Math.min(Math.min(w,h)*.3,Math.max(0,castB*1.6-Math.min(hts[i]*lx,hts[i]*ly)));const o=pt(u+su*n,v+sv*n);return[o.X,o.Y]});
+  const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1||1e-9,
+    g=(dx3*dy2-dx2*dy3)/den,k=(dx1*dy3-dx3*dy1)/den,a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+  zcast.style.transform=`matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`;
+  zcast.style.filter=`blur(${castB}px)`;zcast.style.opacity=Math.max(.75,Math.min(1,1.08-.08*lift))}
 function tStep(t){let left=Math.min(.05,(t-tl)/1000||.016);tl=t;const[k,c]=spring;
   for(;left>0;left-=.004){const dt=Math.min(.004,left);for(let i=0;i<5;i++){sp[i]+=((to[i]-at[i])*k-sp[i]*c)*dt;at[i]+=sp[i]*dt}if(paper)flex(dt)}
   if(!hold&&!lifted&&at.every((v,i)=>Math.abs(v)<.03&&Math.abs(sp[i])<.3))return tRest();tDraw();tf=requestAnimationFrame(tStep)}
