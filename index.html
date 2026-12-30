@@ -166,6 +166,9 @@ header,aside,.nav{transition:opacity .25s}
 body.pz .stage{position:relative;z-index:40;overflow:visible!important}
 body.pz .stage .art{position:relative;z-index:41;animation:none!important}
 .art.pzi{transition:none!important}.art.pzs{transition:transform .28s cubic-bezier(.2,.8,.2,1)!important}
+
+/* iPhone: a long press on the art must not bring up the text-selection magnifier */
+.app,.app *,#zv,#zv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -496,6 +499,8 @@ const pzUp=e=>{const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId)
 addEventListener("pointerup",pzUp);addEventListener("pointercancel",pzUp);
 document.addEventListener("click",e=>{if((pz||Date.now()<pzEat)&&e.target.closest(".art")){e.preventDefault();e.stopImmediatePropagation()}},true);
 let pzW=innerWidth;addEventListener("resize",()=>{if(pz&&innerWidth!==pzW)pzEnd();pzW=innerWidth});/* a turned phone resets the zoom; the address bar sliding does not */
+document.addEventListener("selectstart",e=>{if(e.target.closest&&e.target.closest(".app,#zv"))e.preventDefault()});
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".stage,#zv"))e.preventDefault()});
 /* autoplay: cycles until the visitor touches anything */
 let auto=setInterval(()=>{if(!document.hidden)show(cur+1,1)},6000);
 const stopAuto=()=>{if(!auto)return;clearInterval(auto);auto=null;["pointerdown","keydown","wheel","touchstart"].forEach(t=>removeEventListener(t,stopAuto,true))};
