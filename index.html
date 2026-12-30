@@ -159,6 +159,13 @@ body.dk #about img{filter:brightness(0)}
  #idx .g{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* pinch zoom on phones: only the artwork scales; the rest of the site steps back until you zoom out */
+body.pz header,body.pz aside,body.pz .nav,body.pz .bar{opacity:0!important;pointer-events:none;transition:opacity .25s}
+header,aside,.nav{transition:opacity .25s}
+body.pz .stage{position:relative;z-index:40;overflow:visible!important}
+body.pz .stage .art{position:relative;z-index:41;animation:none!important}
+.art.pzi{transition:none!important}.art.pzs{transition:transform .28s cubic-bezier(.2,.8,.2,1)!important}
 </style>
 </head>
 <body>
@@ -440,7 +447,8 @@ const tGo=()=>{if(!tf){tl=performance.now();tf=requestAnimationFrame(tStep)}};
 function tPull(e){const H=Z.h,dx=e.clientX-hold.x,dy=e.clientY-hold.y,{gx,gy}=hold;
   to[0]=soft(dx*.3,H*.06);to[1]=soft(dy*.3,H*.06);to[2]=soft(-dy/H*80-gy*9,26);to[3]=soft(dx/H*80+gx*9,26);to[4]=soft((gx*dy-gy*dx)/H*75,18);tGo()}
 /* press on a piece: a mouse lifts once it moves; a finger lifts after a short hold (a quick swipe still changes piece) */
-document.addEventListener("pointerdown",e=>{if(e.button||lifted)return;const el=e.target.closest(".stage .art");if(!el)return;
+document.addEventListener("pointerdown",e=>{if(e.button||lifted||pz)return;const el=e.target.closest(".stage .art");if(!el)return;
+  if(press&&e.pointerId!==press.id){clearTimeout(holdT);press=null;sx=null;return}
   if(e.pointerType==="mouse")e.preventDefault();press={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.pointerType};liftedClick=false;clearTimeout(holdT);
   if(e.pointerType!=="mouse")holdT=setTimeout(()=>{if(press&&!lifted){lift({clientX:press.x,clientY:press.y});sx=null}},220)});
 addEventListener("pointermove",e=>{if(!press||e.pointerId!==press.id)return;
@@ -453,8 +461,41 @@ addEventListener("pointerup",release);addEventListener("pointercancel",release);
 addEventListener("blur",()=>{if(lifted){press=null;closeZ()}});
 addEventListener("keydown",e=>{if(zv.classList.contains("on")){if(e.key==="Escape")closeZ();return}if(ab.classList.contains("on")&&e.key!=="Escape")return;{const k={ArrowLeft:"prev",ArrowRight:"next"}[e.key];if(k&&!idx.classList.contains("on")){const b=$(k);b.classList.add("press");setTimeout(()=>b.classList.remove("press"),140)}}if(e.key==="ArrowRight")show(cur+1,1);if(e.key==="ArrowLeft")show(cur-1,-1);if(e.key==="Escape"){setIdx(false);setAb(false)}});
 let sx=null;const st=$("stage");
-st.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-st.addEventListener("touchend",e=>{if(sx===null||lifted||liftedClick)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1),d<0?1:-1);sx=null});
+st.addEventListener("touchstart",e=>{sx=e.touches.length>1||pz?null:e.touches[0].clientX},{passive:true});
+st.addEventListener("touchend",e=>{if(sx===null||lifted||liftedClick||pz||e.touches.length)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1),d<0?1:-1);sx=null});
+
+/* pinch zoom (phones): two fingers on the art scale just the art around the fingers, like a photo viewer.
+   While zoomed: one finger pans, pinch again to adjust, double-tap or pinch back out to return. */
+let pz=null,pzEat=0,lastTap=0;const pts=new Map();
+const pzApply=()=>{const el=pz.el;el.style.transform=`translate(${pz.tx}px,${pz.ty}px) scale(${pz.s})`};
+const pzBase=()=>{const v=[...pts.values()];pz.p0=v.map(p=>({...p}));pz.s0=pz.s;pz.tx0=pz.tx;pz.ty0=pz.ty;
+  if(v.length>1){pz.d0=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)||1;pz.m0={x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2}}};
+function pzStart(el){clearTimeout(holdT);press=null;sx=null;const r=(el.style.transform="",el.getBoundingClientRect());
+  pz={el,r,s:1,tx:0,ty:0};el.classList.remove("pzs");el.classList.add("pzi");el.style.transformOrigin="0 0";document.body.classList.add("pz");
+  const f=el.dataset.f,hi=new Image();hi.onload=()=>{if(!pz||pz.el!==el)return;const t=el.tagName==="IMG"?el:el.querySelector(".s");if(t)t.src=hi.src};hi.src=f+"_z.webp";pzBase()}
+function pzMove(){const v=[...pts.values()];
+  if(v.length>1){const d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y),m={x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2};
+    let s=pz.s0*d/pz.d0;s=s<1?1-(1-s)*.5:s>5?5+(s-5)*.3:s;
+    const cx=(pz.m0.x-pz.r.left-pz.tx0)/pz.s0,cy=(pz.m0.y-pz.r.top-pz.ty0)/pz.s0;pz.s=s;pz.tx=m.x-pz.r.left-cx*s;pz.ty=m.y-pz.r.top-cy*s}
+  else if(v.length===1&&pz.p0.length===1){pz.tx=pz.tx0+v[0].x-pz.p0[0].x;pz.ty=pz.ty0+v[0].y-pz.p0[0].y}
+  pzApply()}
+function pzSettle(){const{r}=pz;let s=Math.min(5,pz.s);if(s<1.08)return pzEnd();
+  const fit=(t,pos,len,view)=>{const L=len*s;return L<=view?(view-L)/2-pos:Math.min(-pos,Math.max(view-pos-L,t))};
+  pz.tx=fit(pz.tx*s/pz.s,r.left,r.width,innerWidth);pz.ty=fit(pz.ty*s/pz.s,r.top,r.height,innerHeight);pz.s=s;
+  pz.el.classList.replace("pzi","pzs");pzApply()}
+function pzEnd(){const el=pz.el;el.classList.replace("pzi","pzs");el.style.transform="translate(0px,0px) scale(1)";document.body.classList.remove("pz");pzEat=Date.now()+400;pz=null;pts.clear();
+  setTimeout(()=>{if(pz&&pz.el===el)return;el.classList.remove("pzs","pzi");el.style.transform=el.style.transformOrigin=""},300)}
+document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||lifted)return;const el=e.target.closest(".stage .art");if(!el)return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now()});
+  if(!pz&&pts.size===2)pzStart(el);else if(pz){pz.el.classList.replace("pzs","pzi");pzBase()}},true);
+addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;if(pz)pzMove()});
+const pzUp=e=>{const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId);if(!pz)return;
+  if(pts.size){pzBase();return}
+  const now=performance.now(),tap=now-p.t<250&&pz.p0.length===1&&Math.hypot(p.x-pz.p0[0].x,p.y-pz.p0[0].y)<12;
+  if(tap&&now-lastTap<320){lastTap=0;pzEnd();return}if(tap)lastTap=now;pzSettle()};
+addEventListener("pointerup",pzUp);addEventListener("pointercancel",pzUp);
+document.addEventListener("click",e=>{if((pz||Date.now()<pzEat)&&e.target.closest(".art")){e.preventDefault();e.stopImmediatePropagation()}},true);
+let pzW=innerWidth;addEventListener("resize",()=>{if(pz&&innerWidth!==pzW)pzEnd();pzW=innerWidth});/* a turned phone resets the zoom; the address bar sliding does not */
 /* autoplay: cycles until the visitor touches anything */
 let auto=setInterval(()=>{if(!document.hidden)show(cur+1,1)},6000);
 const stopAuto=()=>{if(!auto)return;clearInterval(auto);auto=null;["pointerdown","keydown","wheel","touchstart"].forEach(t=>removeEventListener(t,stopAuto,true))};
